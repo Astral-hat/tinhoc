@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Pro | Cyber Network Edition</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-black: #000000;
+            --primary-white: #ffffff;
+            --neon-cyan: #00f2fe; 
+            --honeycomb-color: rgba(255, 255, 255, 0.05);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --content-bg: #ffffff; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-white);
+            color: var(--primary-black);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER --- */
+        .header {
+            position: relative;
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            min-height: 600px;
+            padding: 60px 0;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(circle at center, var(--honeycomb-color) 1px, transparent 1px),
+                linear-gradient(30deg, transparent 49%, var(--honeycomb-color) 49%, var(--honeycomb-color) 51%, transparent 51%),
+                linear-gradient(-30deg, transparent 49%, var(--honeycomb-color) 49%, var(--honeycomb-color) 51%, transparent 51%);
+            background-size: 50px 86.6px;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
+            z-index: 2;
+        }
+
+        .header .container { position: relative; z-index: 10; }
+
+        .banner-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 15px;
+            font-weight: 900; font-size: 1.4rem; letter-spacing: 2px;
+            cursor: pointer; transition: var(--transition);
+        }
+
+        .logo:hover { transform: scale(1.05); }
+
+        .nav-links a {
+            color: var(--primary-white); text-decoration: none;
+            margin-left: 30px; font-size: 0.8rem; font-weight: 700;
+            text-transform: uppercase; opacity: 0.6; transition: 0.3s;
+        }
+
+        .nav-links a:hover { opacity: 1; color: var(--neon-cyan); }
+
+        /* --- SLOGAN LAYOUT --- */
+        .slogan-box { 
+            text-align: center; 
+            padding: 40px 0; 
+        }
+
+        .slogan-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .coin-icon {
+            filter: drop-shadow(0 0 15px var(--neon-cyan));
+            animation: float 3s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        .slogan-box h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem); 
+            font-weight: 900;
+            text-transform: uppercase; 
+            letter-spacing: -2px;
+            line-height: 1.1;
+            text-align: left;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* --- CONTENT CARDS WITH LARGE BLACK MATRIX EFFECT --- */
+        .main-content { 
+            padding: 120px 0 160px; 
+            position: relative; 
+            background: var(--content-bg);
+            overflow: hidden;
+        }
+
+        #matrix-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.15; /* Tăng độ mờ hiển thị để chữ nhìn ĐẬM hơn */
+            pointer-events: none;
+        }
+
+        .main-content .container {
+            position: relative;
+            z-index: 2; 
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1000px; 
+            margin: 0 auto; 
+        }
+
+        .content-card {
+            background: rgba(10, 10, 10, 1); 
+            color: #fff;
+            padding: 60px 40px;
+            position: relative;
+            transition: var(--transition);
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 88%, 90% 100%, 0 100%);
+            border-left: 2px solid transparent;
+        }
+
+        .content-card:hover {
+            transform: translateY(-15px);
+            background: #000;
+            border-left: 2px solid var(--neon-cyan);
+            box-shadow: 0 20px 40px rgba(0, 242, 254, 0.15);
+        }
+
+        .card-number {
+            font-size: 0.9rem; font-weight: 800;
+            color: var(--neon-cyan); 
+            margin-bottom: 25px; display: block; letter-spacing: 3px;
+        }
+
+        .content-card h3 {
+            font-size: 1.6rem; margin-bottom: 15px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        .content-card p {
+            font-size: 0.95rem; color: #888; line-height: 1.6;
+        }
+
+        /* --- FOOTER --- */
+        .footer { padding: 50px 0; background: var(--primary-black); text-align: center; }
+        .footer p { font-size: 0.8rem; color: #555; letter-spacing: 1px; }
+
+        @media (max-width: 768px) {
+            .slogan-wrapper { flex-direction: column-reverse; gap: 15px; }
+            .slogan-box h1 { text-align: center; }
+            .grid-layout { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div id="particles-js"></div>
+        <div class="container">
+            <div class="banner-nav">
+                <div class="logo">
+                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v12M9 10h4.5a2.5 2.5 0 0 1 0 5H9"></path>
+                    </svg>
+                    <span>BLOCKCHAIN.CORE</span>
+                </div>
+                <nav class="nav-links">
+                    <a href="#">Tech</a>
+                    <a href="#">Nodes</a>
+                </nav>
+            </div>
+
+            <div class="slogan-box">
+                <div class="slogan-wrapper">
+                    <h1>Kỷ Nguyên Số <br> Phi Tập Trung</h1>
+                    <div class="coin-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 7v10M9 12h6"></path>
+                            <path d="M15 9l-3-3-3 3"></path>
+                            <path d="M9 15l3 3 3-3"></path>
+                        </svg>
+                    </div>
+                </div>
+                <p>Dữ liệu của bạn là vĩnh cửu. Tiền của bạn thì... tùy thị trường.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <canvas id="matrix-canvas"></canvas>
+
+        <div class="container">
+            <div class="grid-layout">
+                <div class="content-card">
+                    <span class="card-number">/// SECURITY</span>
+                    <h3>Bảo mật mã hóa</h3>
+                    <p>Dữ liệu được bảo vệ bởi các thuật toán SHA-256 quân sự, đảm bảo tính toàn vẹn tuyệt đối.</p>
+                </div>
+                <div class="content-card">
+                    <span class="card-number">/// SMART CONTRACT</span>
+                    <h3>Hợp đồng thông minh</h3>
+                    <p>Tự động hóa các giao thức phức tạp với độ chính xác cơ khí và không cần trung gian.</p>
+                </div>
+                <div class="content-card">
+                    <span class="card-number">/// IMMUTABILITY</span>
+                    <h3>Tính bất biến</h3>
+                    <p>Mọi bản ghi dữ liệu được đóng dấu thời gian vĩnh viễn, không thể bị giả mạo hay xóa bỏ.</p>
+                </div>
+                <div class="content-card">
+                    <span class="card-number">/// ECOSYSTEM</span>
+                    <h3>Hệ sinh thái dApp</h3>
+                    <p>Kiến trúc phi tập trung cho phép mở rộng không giới hạn các ứng dụng tương lai.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 BLOCKCHAIN LAB. TAT CA VI DIEM SO.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // --- Particles Header ---
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#00f2fe" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.3, "random": false },
+                "size": { "value": 2, "random": true },
+                "line_linked": {
+                    "enable": true, "distance": 150, "color": "#00f2fe", "opacity": 0.15, "width": 1
+                },
+                "move": { "enable": true, "speed": 2, "out_mode": "out" }
+            },
+            "interactivity": {
+                "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" } },
+                "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 0.5 } } }
+            }
+        });
+
+        // --- Black Matrix Rain Effect (Enhanced Visuals) ---
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+            initializeDrops(); 
+        }
+
+        const letters = "01010189ABCDEFBLOCKCHAINCORESECURE";
+        const fontSize = 24; 
+        let columns;
+        let drops = [];
+
+        function initializeDrops() {
+            columns = Math.floor(canvas.width / fontSize);
+            drops = [];
+            for (let i = 0; i < columns; i++) {
+                drops[i] = Math.random() * -60; 
+            }
+        }
+
+        function drawMatrix() {
+            // Giảm độ alpha xuống 0.12 để vệt mờ giữ được sắc đen đậm lâu hơn
+            ctx.fillStyle = "rgba(255, 255, 255, 0.12)"; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Thiết lập màu đen tuyệt đối và font chữ siêu đậm (900)
+            ctx.fillStyle = "#000000"; 
+            ctx.font = "900 " + fontSize + "px monospace"; 
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.985) {
+                    drops[i] = 0;
+                }
+                
+                drops[i] += 0.75; 
+            }
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        setInterval(drawMatrix, 40);
+    </script>
+</body>
+</html>
