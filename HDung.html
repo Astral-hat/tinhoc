@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Studio | Creative Design & Branding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;300;400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --accent-blue: #3b82f6;
+            --text-gray: #94a3b8;
+            --pure-white: #ffffff;
+            --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--pure-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* --- Header Section --- */
+        .header {
+            position: relative;
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 40%);
+            padding-top: 80px;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
+            z-index: 1;
+        }
+
+        .banner-nav {
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .nav-links a {
+            color: var(--pure-white);
+            text-decoration: none;
+            margin-left: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--accent-blue);
+        }
+
+        /* --- Hero Content --- */
+        .hero-content-wrapper {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-visual-logo svg {
+            width: 150px;
+            height: 150px;
+            filter: drop-shadow(0 0 35px rgba(59, 130, 246, 0.3));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .slogan-box h1 {
+            font-size: clamp(3rem, 7vw, 5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .slogan-box p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            color: var(--text-gray);
+            border-left: 3px solid var(--accent-blue);
+            padding-left: 30px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            padding: 120px 0;
+            background: #ffffff;
+            color: var(--bg-dark);
+            position: relative;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-card {
+            background: #f8fafc;
+            padding: 60px;
+            transition: var(--transition);
+            border: 1px solid #e2e8f0;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px);
+            background: var(--bg-dark);
+            color: white;
+            border-color: var(--bg-dark);
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-blue);
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .content-card h3 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .footer {
+            padding: 100px 0;
+            text-align: center;
+            background: var(--bg-dark);
+        }
+
+        .footer p {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: var(--text-gray);
+        }
+
+        @media (max-width: 768px) {
+            .grid-layout { grid-template-columns: 1fr; }
+            .hero-content-wrapper { flex-direction: column; text-align: center; gap: 30px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div id="particles-js"></div>
+        <div class="container">
+            <div class="banner-nav">
+                <nav class="nav-links">
+                    <a href="#">Portfolio</a>
+                    <a href="#">Dịch vụ</a>
+                    <a href="#">Liên hệ</a>
+                </nav>
+            </div>
+
+            <div class="hero-content-wrapper">
+                <div class="hero-visual-logo">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 5L95 82.5H5L50 5Z" stroke="var(--accent-blue)" stroke-width="2"/>
+                        <circle cx="50" cy="55" r="20" stroke="var(--pure-white)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <rect x="35" y="40" width="30" height="30" stroke="var(--accent-blue)" stroke-width="1" transform="rotate(45 50 55)"/>
+                        <path d="M50 5V35" stroke="var(--pure-white)" stroke-width="1"/>
+                    </svg>
+                </div>
+
+                <div class="slogan-box">
+                    <h1>Kiến Tạo <br> Cấu Trúc</h1>
+                    <p>Chúng tôi kiến tạo ngôn ngữ hình ảnh hiện đại, giúp thương hiệu khẳng định vị thế trong kỷ nguyên số.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="grid-layout">
+                <div class="content-card">
+                    <div>
+                        <span class="card-tag">Branding</span>
+                        <h3>Nhận diện thương hiệu</h3>
+                        <p>Xây dựng hệ thống hình ảnh nhất quán, phản ánh cốt lõi và giá trị khác biệt của doanh nghiệp.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div>
+                        <span class="card-tag">UI/UX Design</span>
+                        <h3>Trải nghiệm số</h3>
+                        <p>Thiết kế giao diện người dùng hiện đại, tối ưu hóa tương tác trên mọi nền tảng thiết bị.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div>
+                        <span class="card-tag">Typography</span>
+                        <h3>Nghệ thuật chữ</h3>
+                        <p>Khai thác sức mạnh của con chữ để truyền tải thông điệp một cách tinh tế và đầy quyền lực.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div>
+                        <span class="card-tag">Visual Arts</span>
+                        <h3>Đồ họa sáng tạo</h3>
+                        <p>Biến những ý tưởng trừu tượng thành những tác phẩm thị giác ấn tượng và đầy cảm hứng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; ASTRAL</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { 
+                    "value": 120, /* Số lượng hạt dày đặc */
+                    "density": { "enable": true, "value_area": 800 } 
+                },
+                "color": { "value": "#3b82f6" },
+                "shape": { "type": "circle" },
+                "opacity": { 
+                    "value": 0.5, 
+                    "random": true 
+                },
+                "size": { 
+                    "value": 3, 
+                    "random": true 
+                },
+                "line_linked": { 
+                    "enable": true, 
+                    "distance": 150, 
+                    "color": "#3b82f6", 
+                    "opacity": 0.2, 
+                    "width": 1 
+                },
+                "move": { 
+                    "enable": true, 
+                    "speed": 1.5, 
+                    "direction": "none", 
+                    "out_mode": "out" 
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { 
+                        "enable": true, 
+                        "mode": "grab" 
+                    },
+                    "onclick": { "enable": true, "mode": "push" }
+                },
+                "modes": {
+                    "grab": { 
+                        "distance": 200, 
+                        "line_linked": { "opacity": 0.6 } 
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>
