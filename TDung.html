@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPro | Elite Performance Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-black: #000000;
+            --primary-white: #ffffff;
+            --racing-yellow: #ffcc00; /* Vàng đậm chất Racing */
+            --dark-grey: #1a1a1a;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        body {
+            background-color: var(--primary-white);
+            color: var(--primary-black);
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header phong cách Carbon Fiber */
+        .header {
+            position: relative;
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            min-height: 650px;
+            padding: 60px 0;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            /* Họa tiết sợi Carbon */
+            background: 
+                linear-gradient(27deg, #151515 5px, transparent 5px) 0 5px,
+                linear-gradient(207deg, #151515 5px, transparent 5px) 10px 0px,
+                linear-gradient(27deg, #222 5px, transparent 5px) 0px 10px,
+                linear-gradient(207deg, #222 5px, transparent 5px) 10px 5px,
+                linear-gradient(90deg, #1b1b1b 10px, transparent 10px),
+                linear-gradient(#1d1d1d 25%, #1a1a1a 25%, #1a1a1a 50%, transparent 50%, transparent 75%, #242424 75%, #242424);
+            background-size: 20px 20px;
+            opacity: 0.4;
+            z-index: 1;
+        }
+        #particles-js {
+            position: absolute;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
+            z-index: 2;
+        }
+        .header .container { position: relative; z-index: 10; }
+        
+        .banner-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 15px;
+            font-weight: 900; font-size: 1.6rem; letter-spacing: 1px;
+            cursor: pointer; transition: var(--transition);
+        }
+        .logo span { color: var(--racing-yellow); }
+        
+        .nav-links a {
+            color: var(--primary-white); text-decoration: none;
+            margin-left: 30px; font-size: 0.85rem; font-weight: 700;
+            text-transform: uppercase; opacity: 0.7; transition: 0.3s;
+        }
+        .nav-links a:hover { opacity: 1; color: var(--racing-yellow); }
+
+        .slogan-box { text-align: left; padding: 40px 0; }
+        .slogan-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 25px;
+        }
+        .slogan-box h1 {
+            font-size: clamp(2.8rem, 7vw, 5rem); 
+            font-weight: 900;
+            text-transform: uppercase; 
+            font-style: italic; /* Tạo cảm giác tốc độ */
+            line-height: 0.9;
+        }
+        .highlight-text {
+            color: var(--racing-yellow);
+            text-shadow: 4px 4px 0px rgba(255, 204, 0, 0.2);
+        }
+        
+        .car-icon-wrap {
+            filter: drop-shadow(0 0 20px rgba(255, 204, 0, 0.4));
+            animation: drive 4s ease-in-out infinite;
+        }
+        @keyframes drive {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(20px); }
+        }
+
+        /* Main Content */
+        .main-content { 
+            padding: 100px 0 150px; 
+            background: #f8f8f8;
+            position: relative;
+        }
+        
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .content-card {
+            background: var(--primary-black); 
+            color: #fff;
+            padding: 50px 40px;
+            position: relative;
+            transition: var(--transition);
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 92% 100%, 0 100%);
+            border-bottom: 4px solid var(--dark-grey);
+        }
+        .content-card:hover {
+            transform: scale(1.02);
+            border-bottom: 4px solid var(--racing-yellow);
+        }
+        .card-label {
+            font-size: 0.75rem; font-weight: 800;
+            color: var(--racing-yellow); 
+            margin-bottom: 20px; display: block; 
+            letter-spacing: 4px; text-transform: uppercase;
+        }
+        .content-card h3 {
+            font-size: 1.8rem; margin-bottom: 15px;
+            font-style: italic;
+        }
+        .content-card p {
+            font-size: 0.95rem; color: #aaa; line-height: 1.6;
+        }
+
+        .footer { padding: 40px 0; background: var(--primary-black); text-align: center; border-top: 1px solid #222; }
+        .footer p { font-size: 0.75rem; color: #666; letter-spacing: 2px; text-transform: uppercase; }
+
+        @media (max-width: 768px) {
+            .slogan-wrapper { flex-direction: column; align-items: flex-start; }
+            .grid-layout { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div id="particles-js"></div>
+        <div class="container">
+            <div class="banner-nav">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--racing-yellow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                    </symbol></svg>
+                    <span>AUTO<b>PRO</b></span>
+                </div>
+                <nav class="nav-links">
+                    <a href="#">Showroom</a>
+                    <a href="#">Performance</a>
+                    <a href="#">Service</a>
+                </nav>
+            </div>
+            <div class="slogan-box">
+                <div class="slogan-wrapper">
+                    <h1>Sức Mạnh <br> <span class="highlight-text">Tốc Độ</span></h1>
+                    <div class="car-icon-wrap">
+                        <svg width="100" height="100" viewBox="0 0 24 24" fill="var(--racing-yellow)">
+                            <path d="M23.5 17c0 .8-.7 1.5-1.5 1.5h-1c0-1.4-1.1-2.5-2.5-2.5S16 17.1 16 18.5h-8c0-1.4-1.1-2.5-2.5-2.5S3 17.1 3 18.5H2c-.8 0-1.5-.7-1.5-1.5v-2c0-.5.2-1 .6-1.2l2.4-1.3V7c0-1.1.9-2 2-2h11c1.1 0 2 .9 2 2v5.5l3 1.5c.3.2.5.6.5 1v2zM5.5 17c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1zm13 0c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1z"/>
+                        </svg>
+                    </div>
+                </div>
+                <p style="max-width: 500px; opacity: 0.8; font-size: 1.1rem;">Nơi những cỗ máy không chỉ là phương tiện, mà là biểu tượng của sự tự do và đẳng cấp tối thượng.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="grid-layout">
+                <div class="content-card">
+                    <span class="card-label">01. ENGINE</span>
+                    <h3>Động cơ V12 Biturbo</h3>
+                    <p>Khối động cơ tinh hoa mang lại công suất cực đại, tối ưu hóa mọi milimet hành trình của piston.</p>
+                </div>
+                <div class="content-card">
+                    <span class="card-label">02. AERODYNAMIC</span>
+                    <h3>Khí động học</h3>
+                    <p>Thiết kế được thử nghiệm trong hầm gió, giảm lực cản tối đa và tăng cường lực ép xuống mặt đường.</p>
+                </div>
+                <div class="content-card">
+                    <span class="card-label">03. TECHNOLOGY</span>
+                    <h3>Buồng lái số</h3>
+                    <p>Hệ thống hỗ trợ lái AI tiên tiến, kết nối trực tiếp với vệ tinh để tối ưu lộ trình và an toàn.</p>
+                </div>
+                <div class="content-card">
+                    <span class="card-label">04. EXCLUSIVE</span>
+                    <h3>Cá nhân hóa</h3>
+                    <p>Mỗi chiếc xe là một tác phẩm độc bản, được chế tác thủ công theo yêu cầu khắt khe nhất của chủ nhân.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; ASTRAL</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        /* Tinh chỉnh hiệu ứng hạt sang màu vàng như luồng khí tốc độ */
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#ffcc00" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.4, "random": true },
+                "size": { "value": 1.5, "random": true },
+                "line_linked": {
+                    "enable": true, "distance": 180, "color": "#ffcc00", "opacity": 0.1, "width": 1
+                },
+                "move": { "enable": true, "speed": 4, "out_mode": "out", "direction": "right" } /* Di chuyển sang phải tạo cảm giác lao đi */
+            },
+            "interactivity": {
+                "events": { "onhover": { "enable": true, "mode": "repulse" } }
+            }
+        });
+    </script>
+</body>
+</html>
